@@ -184,7 +184,7 @@ end
 _fire = function(self: Type, method: string, route: string, data: any, entry: PendingEntry, timeout: number?): string
 	local requestId = _generateId()
 
-	if not entry._originalId then
+	if entry._originalId == "" then
 		entry._originalId = requestId
 		self._pending[requestId] = entry
 	end
